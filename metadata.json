@@ -1,0 +1,6 @@
+{
+  "name": "Autonomous AI Finance Controller",
+  "description": "Production-grade Indian B2B payment reconciliation, ICAI double-entry accounting, live FX & SEC feeds, cryptographic Merkle audit integrity, and 3-way PDF verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
