@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const DB_PATH = path.resolve(process.cwd(), process.env.FINOPS_DB_PATH || 'finops_controller.db');
+const DB_PATH = process.env.FINOPS_DB_PATH ? path.resolve(process.cwd(), process.env.FINOPS_DB_PATH) : (process.env.VERCEL ? '/tmp/finops_controller.db' : path.resolve(process.cwd(), 'finops_controller.db'));
 export const db = new DatabaseSync(DB_PATH);
 
 export interface GLPosting {

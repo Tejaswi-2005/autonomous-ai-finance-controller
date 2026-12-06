@@ -150,7 +150,7 @@ async function fetchSecCounterpartyFacts() {
 import crypto from "node:crypto";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-var DB_PATH = path.resolve(process.cwd(), process.env.FINOPS_DB_PATH || "finops_controller.db");
+var DB_PATH = process.env.FINOPS_DB_PATH ? path.resolve(process.cwd(), process.env.FINOPS_DB_PATH) : process.env.VERCEL ? "/tmp/finops_controller.db" : path.resolve(process.cwd(), "finops_controller.db");
 var db = new DatabaseSync(DB_PATH);
 function initDatabase() {
   db.exec(`
