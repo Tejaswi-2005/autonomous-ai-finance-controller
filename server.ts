@@ -838,8 +838,6 @@ app.use((_req, _res, next) => { ensureSeeded().then(() => next()).catch(next); }
     });
   });
 
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
 async function startServer() {
   await ensureSeeded();
   if (process.env.NODE_ENV !== 'production') {
