@@ -261,10 +261,10 @@ function runWebhookSimulation(body: Record<string, unknown>) {
   };
 }
 
-async function startServer() {
-  await seedInitialBatchIfEmpty();
-
-  const app = express();
+export const app = express();
+let seedPromise: Promise<void> | null = null;
+function ensureSeeded() { if (!seedPromise) seedPromise = seedInitialBatchIfEmpty(); return seedPromise; }
+app.use((_req, _res, next) => { ensureSeeded().then(() => next()).catch(next); });
 
   app.use(
     express.json({
@@ -840,24 +840,17 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false, ws: false },
-      appType: 'spa',
-    });
+async function startServer() {
+  await ensureSeeded();
+  if (process.env.NODE_ENV !== 'production') {
+    const vite = await createViteServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'spa' });
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
+    app.get('*', (_req, res) => { res.sendFile(path.join(distDir, 'index.html')); });
   }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Autonomous AI Finance Controller running on http://localhost:${PORT}`);
-  });
+  app.listen(PORT, '0.0.0.0', () => { console.log(`Autonomous AI Finance Controller running on http://localhost:${PORT}`); });
 }
-
-startServer().catch((err) => {
-  console.error('Failed to start FinOps Controller server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) { startServer().catch((err) => { console.error('Failed to start FinOps Controller server:', err); process.exit(1); }); }
+export default app;
