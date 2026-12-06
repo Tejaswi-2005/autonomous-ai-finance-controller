@@ -3,7 +3,7 @@ import path from 'node:path';
 import PDFDocument from 'pdfkit';
 import { extractText, getDocumentProxy } from 'unpdf';
 
-export const INVOICES_DIR = path.resolve(process.cwd(), 'invoices');
+export const INVOICES_DIR = process.env.VERCEL ? '/tmp/invoices' : path.resolve(process.cwd(), 'invoices');
 
 interface InvoiceSpec {
   filename: string;
