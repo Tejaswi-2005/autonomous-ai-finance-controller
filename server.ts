@@ -5,7 +5,7 @@ import express from 'express';
 import multer from 'multer';
 import * as XLSX from 'xlsx';
 import { GoogleGenAI } from '@google/genai';
-import { createServer as createViteServer } from 'vite';
+
 
 import {
   fetchLiveFxRates,
@@ -841,7 +841,7 @@ app.use((_req, _res, next) => { ensureSeeded().then(() => next()).catch(next); }
 async function startServer() {
   await ensureSeeded();
   if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'spa' });
+    const { createServer: createViteServer } = await import('vite'); const vite = await createViteServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'spa' });
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');

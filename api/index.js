@@ -6,7 +6,6 @@ import express from "express";
 import multer from "multer";
 import * as XLSX2 from "xlsx";
 import { GoogleGenAI as GoogleGenAI2 } from "@google/genai";
-import { createServer as createViteServer } from "vite";
 
 // server/connectors.ts
 var FRANKFURTER_URL = "https://api.frankfurter.app/latest?from=USD&to=INR,EUR,GBP";
@@ -2446,6 +2445,7 @@ Question: ${question}`,
 async function startServer() {
   await ensureSeeded();
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "spa" });
     app.use(vite.middlewares);
   } else {
